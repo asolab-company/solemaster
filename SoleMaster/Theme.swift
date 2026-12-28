@@ -16,6 +16,7 @@ enum Theme {
     static let accentPressed = Color(hex: "E0962A")
     static let onAccent = Color(hex: "1A1206")
     static let brandRed = Color(hex: "FF3B4A")
+    static let navy = Color(hex: "061732")
     static let violet = Color(hex: "7C5CFF")
     static let danger = Color(hex: "D6455D")
 
@@ -98,7 +99,9 @@ struct HeroArt: View {
             RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
                 .fill(
                     LinearGradient(
-                        colors: [Color(hex: "8E6BFF"), Color(hex: "3A2391")],
+                        colors: symbol == nil
+                            ? [Theme.navy, Theme.navy]
+                            : [Color(hex: "8E6BFF"), Color(hex: "3A2391")],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
@@ -118,15 +121,14 @@ struct HeroArt: View {
                     .font(.system(size: size * 0.46, weight: .bold))
                     .foregroundColor(Theme.accent)
             } else {
-                Text("SM")
-                    .font(
-                        .system(
-                            size: size * 0.42,
-                            weight: .black,
-                            design: .rounded
-                        )
-                    )
-                    .foregroundColor(.white)
+                // Ті самі кольори, що й на іконці додатка.
+                HStack(spacing: 0) {
+                    Text("S").foregroundColor(.white)
+                    Text("M").foregroundColor(Theme.brandRed)
+                }
+                .font(
+                    .system(size: size * 0.42, weight: .black, design: .rounded)
+                )
             }
 
             Image(systemName: "sparkle")
