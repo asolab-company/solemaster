@@ -165,7 +165,4 @@ struct AddGratitude: View {
     }
 }
 
-#Preview {
-    AddGratitude(mode: .createList)
-        .environmentObject(TasksModel())
-}
+

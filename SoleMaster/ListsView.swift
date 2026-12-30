@@ -1,7 +1,6 @@
 import Combine
 import SwiftUI
 
-/// Усі списки: свайп ліворуч видаляє, праворуч редагує.
 struct ListsView: View {
     @EnvironmentObject var model: TasksModel
     @Binding var favoritesOnly: Bool
@@ -171,14 +170,4 @@ extension View {
     }
 }
 
-#Preview {
-    ListsView(
-        favoritesOnly: .constant(false),
-        onCreate: {},
-        onEdit: { _ in },
-        onDelete: { _ in },
-        onOpen: { _ in }
-    )
-    .environmentObject(TasksModel())
-    .background(AppBackground())
-}
+

@@ -81,9 +81,4 @@ private struct TermsFooter: View {
     }
 }
 
-#Preview {
-    OnboardingView {
 
-    }
-
-}

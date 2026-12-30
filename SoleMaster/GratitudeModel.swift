@@ -5,7 +5,6 @@ import SwiftUI
 struct Sublist: Identifiable, Codable, Equatable {
     let id: UUID
     var title: String
-    // Optional, щоб читалися дані, збережені попередньою версією.
     var createdAt: Date?
 
     init(id: UUID = UUID(), title: String, createdAt: Date? = Date()) {
@@ -20,10 +19,8 @@ struct ParentList: Identifiable, Codable, Equatable {
     var title: String
     var createdAt: Date
     var sublists: [Sublist]
-    // Optional, щоб читалися дані, збережені попередньою версією.
     var favorite: Bool?
 
-    /// Службовий список, куди потрапляють швидкі записи без теми.
     var daily: Bool?
 
     var isFavorite: Bool { favorite ?? false }
@@ -93,7 +90,6 @@ final class TasksModel: ObservableObject {
 
     var favorites: [ParentList] { lists.filter(\.isFavorite) }
 
-    /// Усі записи, найновіші спочатку.
     var allEntries: [RecentEntry] {
         let all = lists.flatMap { list in
             list.sublists.map {
@@ -121,7 +117,6 @@ final class TasksModel: ObservableObject {
         allEntries.filter { Calendar.current.isDateInToday($0.date) }
     }
 
-    /// Швидкий запис: у вибрану тему або в список «Daily».
     func addEntries(_ texts: [String], day: Date, topicID: UUID?) {
         let clean =
             texts
@@ -151,14 +146,12 @@ final class TasksModel: ObservableObject {
         lists = updated
     }
 
-    /// Скільки днів поспіль користувач робив записи.
     var streak: Int {
         let cal = Calendar.current
         let days = Set(entriesByDay.keys)
 
         var day = cal.startOfDay(for: Date())
         if !days.contains(day) {
-            // Сьогодні ще нема записів: серія не перервана до кінця дня.
             day = cal.date(byAdding: .day, value: -1, to: day) ?? day
         }
         var count = 0

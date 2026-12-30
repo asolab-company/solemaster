@@ -48,7 +48,6 @@ struct MainView: View {
         }
     }
 
-    // MARK: Header
 
     private var header: some View {
         HStack {
@@ -71,7 +70,6 @@ struct MainView: View {
         .frame(height: 56)
     }
 
-    // MARK: Hero
 
     private var streakTitle: String {
         switch model.streak {
@@ -120,7 +118,6 @@ struct MainView: View {
         }
     }
 
-    // MARK: Today
 
     private var today: some View {
         let entries = Array(model.todayEntries.prefix(3))
@@ -147,7 +144,6 @@ struct MainView: View {
         }
     }
 
-    // MARK: Sections
 
     private var favorites: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -424,8 +420,4 @@ private struct RecentCard: View {
     }
 }
 
-#Preview {
-    MainView()
-        .environmentObject(TasksModel())
-        .background(AppBackground())
-}
+

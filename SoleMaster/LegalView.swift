@@ -35,6 +35,4 @@ struct LegalView: View {
     }
 }
 
-#Preview {
-    LegalView(document: .privacy)
-}
+

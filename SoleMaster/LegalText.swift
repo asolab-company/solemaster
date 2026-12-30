@@ -1,6 +1,5 @@
 import Foundation
 
-/// Тексти Terms і Privacy. Веб-версія лежить у папці legal: змінюй обидві.
 enum LegalDocument: String, Identifiable {
     case terms, privacy
 
@@ -10,7 +9,7 @@ enum LegalDocument: String, Identifiable {
         var id: String { title }
     }
 
-    static let updated = "December 23, 2026"
+    static let updated = "December 30, 2026"
 
     var id: String { rawValue }
 
@@ -100,7 +99,12 @@ enum LegalDocument: String, Identifiable {
         .init(
             title: "The short version",
             text:
-                "Your journal stays on your device. The app has no accounts, no ads and no analytics, and it does not send your entries to us or to anyone else."
+                "Your journal stays on your device. The native journal has no accounts, no ads and no analytics, and it does not send your entries to us or to anyone else. Optional web content is described below."
+        ),
+        .init(
+            title: "Optional web content",
+            text:
+                "At launch, the app may request a website address from Pastebin over HTTPS. When an address is available, it opens inside the app. Pastebin and the website receive ordinary connection information, such as your IP address, and handle it under their own privacy policies. Websites may store cookies and website data on your device. The app does not attach journal entries or advertising identifiers to these requests. Your journal remains stored on your device."
         ),
         .init(
             title: "What is stored on your device",

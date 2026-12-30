@@ -1,17 +1,13 @@
 import SwiftUI
 
-/// Єдине місце для кольорів і базових елементів стилю.
 enum Theme {
-    // Фон
     static let bgTop = Color(hex: "0B0912")
     static let bgBottom = Color(hex: "2E1A5E")
     static let bar = Color(hex: "0B0912")
 
-    // Поверхні
     static let surface = Color(hex: "1C162B")
     static let stroke = Color(hex: "3B2F5C")
 
-    // Акценти
     static let accent = Color(hex: "FFB547")
     static let accentPressed = Color(hex: "E0962A")
     static let onAccent = Color(hex: "1A1206")
@@ -20,7 +16,6 @@ enum Theme {
     static let violet = Color(hex: "7C5CFF")
     static let danger = Color(hex: "D6455D")
 
-    // Текст
     static let text = Color.white
     static let textSecondary = Color(hex: "B9B0CF")
 
@@ -36,7 +31,6 @@ enum Theme {
         [Color(hex: "3D5BBF"), Color(hex: "172452")],
     ]
 
-    /// Сталий колір картки для кожного списку.
     static func cardGradient(for id: UUID) -> LinearGradient {
         let sum = id.uuidString.unicodeScalars.reduce(0) { $0 + Int($1.value) }
         return LinearGradient(
@@ -78,9 +72,7 @@ struct Wordmark: View {
     }
 }
 
-/// Ілюстрація банера, намальована кодом.
 struct HeroArt: View {
-    /// Без символу показується монограма SM.
     var symbol: String? = nil
     var size: CGFloat = 130
 
@@ -121,7 +113,6 @@ struct HeroArt: View {
                     .font(.system(size: size * 0.46, weight: .bold))
                     .foregroundColor(Theme.accent)
             } else {
-                // Ті самі кольори, що й на іконці додатка.
                 HStack(spacing: 0) {
                     Text("S").foregroundColor(.white)
                     Text("M").foregroundColor(Theme.brandRed)
@@ -163,7 +154,6 @@ struct EmptyStateView: View {
     }
 }
 
-/// Шапка внутрішніх екранів.
 struct ScreenHeader: View {
     let title: String
     var onBack: (() -> Void)? = nil

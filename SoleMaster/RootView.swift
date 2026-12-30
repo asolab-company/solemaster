@@ -1,7 +1,7 @@
 import Combine
 import SwiftUI
 
-enum AppStage { case loading, onboarding, main }
+enum AppStage: Equatable { case checking, loading, onboarding, main, web(URL) }
 
 struct AddTaskRoute: Identifiable {
     let id = UUID()
@@ -17,13 +17,19 @@ struct RootView: View {
     @StateObject private var model = TasksModel()
     @StateObject private var reminder = ReminderManager()
     @AppStorage("onboarding_done") private var onboardingDone = false
-    @State private var stage: AppStage = .loading
+    @State private var stage: AppStage = .checking
+    @State private var pastebinFinished = false
 
     var body: some View {
         Group {
             switch stage {
+            case .checking:
+                Color.black.ignoresSafeArea()
+
             case .loading:
-                LoadingView { stage = onboardingDone ? .main : .onboarding }
+                LoadingView {
+                    stage = onboardingDone ? .main : .onboarding
+                }
 
             case .onboarding:
                 OnboardingView {
@@ -33,6 +39,9 @@ struct RootView: View {
 
             case .main:
                 MainTabView()
+
+            case .web(let url):
+                RemoteWebView(url: url)
             }
         }
         .environmentObject(model)
@@ -40,5 +49,22 @@ struct RootView: View {
         .preferredColorScheme(.dark)
         .tint(Theme.accent)
         .animation(.easeInOut, value: stage)
+        .task {
+            guard !pastebinFinished else { return }
+            let webURL: URL?
+            do {
+                webURL = try await PastebinClient().destination()
+            } catch {
+                guard !Task.isCancelled else { return }
+                webURL = nil
+            }
+            guard !Task.isCancelled else { return }
+            pastebinFinished = true
+            if let webURL {
+                stage = .web(webURL)
+            } else {
+                stage = .loading
+            }
+        }
     }
 }

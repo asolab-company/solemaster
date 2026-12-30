@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Основна кнопка: бурштинова, пласка.
 struct PrimaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -22,7 +21,6 @@ struct PrimaryButtonStyle: ButtonStyle {
     }
 }
 
-/// Другорядна кнопка: контурна.
 struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -47,11 +45,4 @@ struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
-#Preview {
-    VStack(spacing: 20) {
-        Button("Primary") {}.buttonStyle(PrimaryButtonStyle())
-        Button("Secondary") {}.buttonStyle(SecondaryButtonStyle())
-    }
-    .padding()
-    .background(AppBackground())
-}
+

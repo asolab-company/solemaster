@@ -2,7 +2,6 @@ import Combine
 import Foundation
 import UserNotifications
 
-/// Щоденне локальне нагадування. Сервер не потрібен.
 final class ReminderManager: ObservableObject {
     @Published private(set) var isOn: Bool
     @Published private(set) var minutes: Int
@@ -15,7 +14,6 @@ final class ReminderManager: ObservableObject {
     init() {
         let defaults = UserDefaults.standard
         isOn = defaults.bool(forKey: Self.onKey)
-        // Типовий час: 20:00.
         minutes = defaults.object(forKey: Self.minutesKey) as? Int ?? 20 * 60
     }
 
@@ -58,7 +56,6 @@ final class ReminderManager: ObservableObject {
         if isOn { await schedule() }
     }
 
-    /// Якщо дозвіл забрали в налаштуваннях iOS, перемикач має це показати.
     func refresh() async {
         guard isOn else { return }
         let settings = await UNUserNotificationCenter.current()
@@ -81,7 +78,6 @@ final class ReminderManager: ObservableObject {
         parts.hour = minutes / 60
         parts.minute = minutes % 60
 
-        // Той самий ідентифікатор замінює попереднє нагадування.
         let request = UNNotificationRequest(
             identifier: Self.notificationID,
             content: content,

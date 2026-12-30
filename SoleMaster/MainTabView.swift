@@ -74,7 +74,6 @@ struct MainTabView: View {
         .fullScreenCover(
             item: $quickRoute,
             onDismiss: {
-                // Пропонуємо нагадування один раз, після першого запису.
                 guard !didOfferReminder, !reminder.isOn,
                     !model.todayEntries.isEmpty
                 else { return }
@@ -184,8 +183,4 @@ struct MainTabView: View {
     }
 }
 
-#Preview {
-    MainTabView()
-        .environmentObject(TasksModel())
-        .environmentObject(ReminderManager())
-}
+

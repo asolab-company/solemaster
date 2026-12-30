@@ -1,8 +1,6 @@
 import Foundation
 
 enum Constants {
-    /// Числовий ID з App Store Connect, напр. "1234567890".
-    /// Поки nil, кнопку «Share app» приховано.
     static let appStoreID: String? = nil
 
     static let supportEmail = "santosrafael200160@gmail.com"

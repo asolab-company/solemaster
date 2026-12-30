@@ -1,7 +1,6 @@
 import Combine
 import SwiftUI
 
-/// Швидкий запис за день: до трьох думок одразу, без створення списку.
 struct QuickEntryView: View {
     @EnvironmentObject var model: TasksModel
     @Environment(\.dismiss) private var dismiss
@@ -26,7 +25,6 @@ struct QuickEntryView: View {
         }
     }
 
-    /// Списки користувача без службового «Daily».
     private var topics: [ParentList] {
         model.lists.filter { !$0.isDaily }
     }
@@ -154,6 +152,4 @@ struct QuickEntryView: View {
     }
 }
 
-#Preview {
-    QuickEntryView(day: Date()).environmentObject(TasksModel())
-}
+

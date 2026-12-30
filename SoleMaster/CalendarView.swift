@@ -37,7 +37,6 @@ struct CalendarView: View {
         return Array(names[shift...] + names[..<shift])
     }
 
-    /// Дні місяця з порожніми клітинками на початку.
     private var cells: [Date?] {
         let count = cal.range(of: .day, in: .month, for: monthStart)?.count ?? 30
         let weekday = cal.component(.weekday, from: monthStart)
@@ -194,8 +193,4 @@ struct CalendarView: View {
     }
 }
 
-#Preview {
-    CalendarView(onWrite: { _ in }, onOpen: { _ in })
-        .environmentObject(TasksModel())
-        .background(AppBackground())
-}
+

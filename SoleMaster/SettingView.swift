@@ -175,8 +175,4 @@ struct ShareSheet: UIViewControllerRepresentable {
     ) {}
 }
 
-#Preview {
-    SettingView()
-        .environmentObject(ReminderManager())
-        .background(AppBackground())
-}
+
